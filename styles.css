@@ -174,8 +174,11 @@ a {
   }
 }
 
-.nav a:hover {
-  color: var(--ink);
+/* Hover only on devices with a mouse, so a tap on a phone doesn't leave it stuck on. */
+@media (hover: hover) {
+  .nav a:hover {
+    color: var(--ink);
+  }
 }
 
 /* Below 1024px the links fold into a dropdown under the header, opened by the menu button. */
@@ -267,10 +270,12 @@ a {
   transition: border-color 0.15s, background-color 0.15s, transform 0.15s;
 }
 
-.theme-toggle:hover,
-.menu-toggle:hover {
-  border-color: color-mix(in srgb, var(--ink) 40%, transparent);
-  background-color: var(--surface);
+@media (hover: hover) {
+  .theme-toggle:hover,
+  .menu-toggle:hover {
+    border-color: color-mix(in srgb, var(--ink) 40%, transparent);
+    background-color: var(--surface);
+  }
 }
 
 .theme-toggle:active,
@@ -317,16 +322,20 @@ html.dark .icon-moon {
   color: #ffffff;
 }
 
-.btn-primary:hover {
-  background-color: color-mix(in srgb, var(--accent) 85%, #000000);
+@media (hover: hover) {
+  .btn-primary:hover {
+    background-color: color-mix(in srgb, var(--accent) 85%, #000000);
+  }
 }
 
 .btn-secondary {
   border-color: color-mix(in srgb, var(--ink) 20%, transparent);
 }
 
-.btn-secondary:hover {
-  border-color: var(--ink);
+@media (hover: hover) {
+  .btn-secondary:hover {
+    border-color: var(--ink);
+  }
 }
 
 /* Hero */
@@ -500,12 +509,16 @@ html.dark .icon-moon {
   border: 1px solid var(--line);
   border-radius: 1rem;
   background-color: color-mix(in srgb, var(--surface) 60%, transparent);
-  transition: border-color 0.15s, background-color 0.15s;
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
 }
 
-.card:hover {
-  border-color: color-mix(in srgb, var(--ink) 30%, transparent);
-  background-color: var(--surface);
+@media (hover: hover) {
+  /* The shadow thickens the 1px border to 2px without shifting the layout. */
+  .card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+    background-color: var(--surface);
+  }
 }
 
 .card-open {
@@ -577,8 +590,10 @@ html.dark .icon-moon {
   transition: transform 0.15s;
 }
 
-.card:hover .details-link {
-  transform: translateX(2px);
+@media (hover: hover) {
+  .card:hover .details-link {
+    transform: translateX(2px);
+  }
 }
 
 /* Screenshot carousel */
@@ -598,17 +613,6 @@ html.dark .icon-moon {
   .preview.large {
     height: 18rem;
   }
-}
-
-.frame {
-  position: absolute;
-  top: 0.25rem;
-  right: 0.25rem;
-  bottom: 0;
-  left: 0.25rem;
-  overflow: hidden;
-  border-radius: 0.5rem 0.5rem 0 0;
-  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 }
 
 .track {
@@ -684,7 +688,7 @@ html.dark .icon-moon {
 
 @media (min-width: 1024px) {
   .skill-grid {
-    grid-template-columns: repeat(9, 1fr);
+    grid-template-columns: repeat(7, 1fr);
   }
 }
 
@@ -831,9 +835,11 @@ html.dark .invert-dark {
   transition: border-color 0.15s, color 0.15s;
 }
 
-.close-btn:hover {
-  border-color: var(--ink);
-  color: var(--ink);
+@media (hover: hover) {
+  .close-btn:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
 }
 
 .modal h3 {

@@ -53,24 +53,22 @@ const PROJECTS = [
     description:
       "The site you're on, written in plain HTML, CSS and JavaScript with no framework. Each project is a card with a screenshot carousel that plays on hover. Clicking a card opens its details: what it does, the tech stack with icons, and a link to the live site. It has a light and dark mode, and the nav bar scrolls smoothly to each section.",
     stack: ["HTML", "CSS", "JavaScript"],
-    liveUrl: null,
-    codeUrl: null,
+    liveUrl: "https://mamondev.vercel.app/",
+    codeUrl: "https://github.com/Mam0nn/Mamon-Portfolio-Website",
   },
 ];
 
 const SKILLS = ["HTML", "CSS", "JavaScript", "Firebase", "Git", "GitHub", "Claude"];
 
-// Icons come from Devicon (devicon.dev). Add a line here for each new technology.
-const DEVICON = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/";
-
+// Icons are local copies from Devicon (devicon.dev) and Simple Icons. Add a file and a line for each new technology.
 const TECH_ICONS = {
-  HTML: DEVICON + "html5/html5-original.svg",
-  CSS: DEVICON + "css/css-original.svg",
-  JavaScript: DEVICON + "javascript/javascript-original.svg",
-  Firebase: DEVICON + "firebase/firebase-original.svg",
-  Git: DEVICON + "git/git-original.svg",
-  GitHub: DEVICON + "github/github-original.svg",
-  Claude: "https://cdn.simpleicons.org/claude",
+  HTML: "images/icons/html.svg",
+  CSS: "images/icons/css.svg",
+  JavaScript: "images/icons/javascript.svg",
+  Firebase: "images/icons/firebase.svg",
+  Git: "images/icons/git.svg",
+  GitHub: "images/icons/github.svg",
+  Claude: "images/icons/claude.svg",
 };
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -108,7 +106,6 @@ function createPreview(project, large) {
   const preview = el("div", large ? "preview large" : "preview");
   preview.style.backgroundColor = project.color;
 
-  const frame = el("div", "frame");
   const track = el("div", "track");
   const dots = el("div", "dots");
   const captionTag = el("span", "caption-tag");
@@ -133,8 +130,7 @@ function createPreview(project, large) {
     dots.appendChild(dot);
   });
 
-  frame.appendChild(track);
-  preview.appendChild(frame);
+  preview.appendChild(track);
 
   if (images.length > 1) {
     preview.appendChild(dots);
@@ -373,6 +369,12 @@ document.querySelectorAll("#nav-links a").forEach((link) => {
   link.addEventListener("click", () => {
     setMenu(false);
   });
+});
+
+document.addEventListener("click", (event) => {
+  if (!siteHeader.contains(event.target)) {
+    setMenu(false);
+  }
 });
 
 document.addEventListener("keydown", (event) => {
