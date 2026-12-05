@@ -177,7 +177,81 @@ a {
   color: var(--ink);
 }
 
-.theme-toggle {
+/* Below 1024px the links fold into a dropdown under the header, opened by the menu button. */
+.nav-links {
+  display: none;
+}
+
+.site-header.menu-open .nav-links {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: 0.5rem 1rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background-color: var(--paper);
+  animation: fade 0.15s ease-out;
+}
+
+.nav-links a {
+  padding: 0.75rem 0;
+  font-size: 1rem;
+}
+
+.nav-links a + a {
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 640px) {
+  .site-header.menu-open .nav-links {
+    padding-right: 1.5rem;
+    padding-left: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .nav-links,
+  .site-header.menu-open .nav-links {
+    display: flex;
+    flex-direction: row;
+    position: static;
+    gap: 1.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    animation: none;
+  }
+
+  .nav-links a {
+    padding: 0;
+    font-size: inherit;
+  }
+
+  .nav-links a + a {
+    border-top: 0;
+  }
+
+  .nav .menu-toggle {
+    display: none;
+  }
+}
+
+.icon-close {
+  display: none;
+}
+
+.menu-toggle[aria-expanded="true"] .icon-close {
+  display: block;
+}
+
+.menu-toggle[aria-expanded="true"] .icon-menu {
+  display: none;
+}
+
+.theme-toggle,
+.menu-toggle {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -192,16 +266,19 @@ a {
   transition: border-color 0.15s, background-color 0.15s, transform 0.15s;
 }
 
-.theme-toggle:hover {
+.theme-toggle:hover,
+.menu-toggle:hover {
   border-color: color-mix(in srgb, var(--ink) 40%, transparent);
   background-color: var(--surface);
 }
 
-.theme-toggle:active {
+.theme-toggle:active,
+.menu-toggle:active {
   transform: scale(0.95);
 }
 
-.theme-toggle svg {
+.theme-toggle svg,
+.menu-toggle svg {
   width: 18px;
   height: 18px;
 }

@@ -355,6 +355,33 @@ themeToggle.addEventListener("click", () => {
   updateThemeLabel();
 });
 
+// Menu for phones and tablets. It closes on a link click or Escape.
+const siteHeader = document.querySelector(".site-header");
+const menuToggle = document.getElementById("menu-toggle");
+
+function setMenu(open) {
+  siteHeader.classList.toggle("menu-open", open);
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
+
+menuToggle.addEventListener("click", () => {
+  setMenu(!siteHeader.classList.contains("menu-open"));
+});
+
+document.querySelectorAll("#nav-links a").forEach((link) => {
+  link.addEventListener("click", () => {
+    setMenu(false);
+  });
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && siteHeader.classList.contains("menu-open")) {
+    setMenu(false);
+    menuToggle.focus();
+  }
+});
+
 updateThemeLabel();
 document.getElementById("year").textContent = new Date().getFullYear();
 renderCards();
