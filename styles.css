@@ -287,6 +287,49 @@ html.dark .icon-moon {
   margin: 0.625rem 0 2rem 0.625rem;
 }
 
+/* Floats gently; a hover adds a wiggle. They animate translate and rotate separately, so the wiggle never restarts the float. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-art {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .hero-art:hover {
+    animation:
+      float 4s ease-in-out infinite,
+      wiggle 0.6s ease-in-out;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -0.5rem;
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+
+  25% {
+    rotate: -6deg;
+  }
+
+  50% {
+    rotate: 5deg;
+  }
+
+  75% {
+    rotate: -3deg;
+  }
+}
+
 @media (min-width: 1024px) {
   .hero {
     flex-direction: row;
